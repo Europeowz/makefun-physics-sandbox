@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — a physics sandbox</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>🧱 Tumbleyard</h1>
+    <p class="tagline">Build it. Break it. Ring the bell.</p>
+  </div>
+  <div class="hud">
+    <span id="score" class="pill">★ 0</span>
+    <span id="budget" class="pill">🧱 Budget: 60</span>
+    <button id="pauseBtn" type="button">⏸ Pause</button>
+    <button id="windBtn" type="button">🌬 Wind: calm</button>
+    <button id="gravityBtn" type="button">🌍 Gravity: normal</button>
+    <button id="soundBtn" type="button">🔊 Sound: on</button>
+    <button id="clearBtn" type="button">🗑 Clear yard</button>
+  </div>
+</header>
+<main class="layout">
+  <aside class="panel">
+    <h2>Build tools</h2>
+    <div id="toolbar" class="toolbar"></div>
+    <p id="hint" class="hint">Drag to lay a wooden beam</p>
+    <h2>Goals</h2>
+    <ul id="goals" class="goals"></ul>
+    <h2>Load a scene</h2>
+    <div class="scenes">
+      <button type="button" data-scene="tower">🏰 Wobbly tower</button>
+      <button type="button" data-scene="bridge">🌉 Bridge the gap</button>
+      <button type="button" data-scene="catapult">🎯 Catapult</button>
+    </div>
+    <h2>How to play</h2>
+    <ul class="help">
+      <li>Drag with a build tool to place beams, rods and ropes.</li>
+      <li>Click to drop balls, wheels, crates, pins and boom balls.</li>
+      <li>Grab any part and fling it. Beams snap when they bend too far.</li>
+      <li>Keys: 1–8 tools · G grab · X eraser · Space pause · W wind · C clear.</li>
+      <li>Every part costs budget — spend it where it counts.</li>
+    </ul>
+    <p id="shotTag" class="shot-tag"></p>
+  </aside>
+  <section class="stage">
+    <canvas id="game" width="1280" height="800" aria-label="Tumbleyard physics sandbox: build structures from beams, balls and wheels, knock the star off its tower, ring the bell and park a wheel in the golden ring"></canvas>
+  </section>
+</main>
+<p id="status" class="status" role="status" aria-live="polite">0 of 4 goals complete. Score 0.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
